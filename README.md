@@ -3,10 +3,11 @@
 Live: https://ahmedsamehsobhyali.vercel.app
 
 Portfolio site for Ahmed Sameh Sobhy, senior network security engineer in Cairo. Light
-theme with a dark toggle, the AS mark in the header, AS tab icons, the card shine effects,
-the glossy nav, and the chip and tag treatment across the page. The page is `index.html`,
-with its CSS and JavaScript inline and the university and certification logos embedded in
-it as data URIs, so it renders on its own.
+theme with a dark toggle, the AS mark in the header, AS tab icons, the glossy nav, the chip
+and tag treatment, and the sheen on cards and buttons that only runs on hover (on a tap on
+touch) - nothing animates at rest. The About facts are glossy pill buttons. The page is
+`index.html`, with its CSS and JavaScript inline and the university and certification logos
+embedded in it as data URIs, so it renders on its own.
 
 | Path | What it is |
 | --- | --- |
