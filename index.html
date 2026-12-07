@@ -430,6 +430,40 @@ html[data-theme="dark"] h1,html[data-theme="dark"] h2,html[data-theme="dark"] h3
   font-weight:700 !important;
 }
 </style>
+
+<style id="shine-fx5">
+/* skill chips: bolder + glossy */
+.chip{font-weight:700 !important;position:relative;overflow:hidden;isolation:isolate;
+  background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.25)),var(--bg-soft);
+  border:1px solid var(--line);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 1px 2px rgba(12,19,34,.06);
+  transition:transform .3s cubic-bezier(.4,0,.2,1),box-shadow .3s ease,border-color .3s ease;}
+[data-theme="dark"] .chip{
+  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.02)),var(--bg-soft);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 1px 2px rgba(0,0,0,.45);}
+.chip::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:linear-gradient(105deg,transparent 38%,var(--sheen) 50%,transparent 62%);
+  transform:translateX(-130%);animation:fx-sweep 5.2s cubic-bezier(.45,0,.25,1) infinite;}
+.chips .chip:nth-child(2n)::after{animation-delay:.4s}
+.chips .chip:nth-child(3n)::after{animation-delay:.85s}
+.chips .chip:nth-child(4n)::after{animation-delay:1.3s}
+.chip:hover{transform:translateY(-2px);border-color:var(--accent-line);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 8px 18px -10px var(--glow);}
+[data-theme="dark"] .chip:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 8px 18px -10px var(--glow);}
+.chip:hover::after{animation-duration:1.1s}
+@media (prefers-reduced-motion: reduce){.chip::after{display:none}}
+</style>
+
+<style id="shine-fx6">
+.xp .tags .chip{background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.25)),var(--bg-soft);
+  border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 1px 2px rgba(12,19,34,.06);}
+[data-theme="dark"] .xp .tags .chip{background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.02)),var(--bg-soft);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 1px 2px rgba(0,0,0,.45);}
+.xp .tags .chip:nth-child(2n)::after{animation-delay:.4s}
+.xp .tags .chip:nth-child(3n)::after{animation-delay:.85s}
+.xp .tags .chip:nth-child(4n)::after{animation-delay:1.3s}
+.xp .tags .chip:hover{border-color:var(--accent-line);transform:translateY(-2px);}
+</style>
 </head>
 <body>
 
