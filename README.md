@@ -4,13 +4,13 @@ Live: https://ahmedsamehsobhyali.vercel.app
 
 Portfolio site for Ahmed Sameh Sobhy, senior network security engineer in Cairo. Light
 theme with a dark toggle, the AS mark in the header, AS tab icons, the card shine effects
-and the glossy nav. The page is `index.html`, with its CSS and JavaScript inline; the
-logos and marks it shows are the files under `assets/`.
+and the glossy nav. The page is `index.html`, with its CSS and JavaScript inline and the
+university and certification logos embedded in it as data URIs, so it renders on its own.
 
 | Path | What it is |
 | --- | --- |
 | `index.html` | The page: markup, styles and script |
-| `assets/` | The AS mark (SVG, white and black, plus the two PNG marks) and the university and certification logos the page displays |
+| `assets/` | The two AS mark SVGs the header loads, plus the loose PNG and SVG copies of the marks and logos that the page embeds inline (shipped with the build; the page itself does not request them) |
 | `portrait.jpg` | The portrait used on the page |
 | `favicon-16/32/180/512.png` | Tab icons and the iOS home-screen icon |
 | `Ahmed-Sameh-Sobhy-CV.pdf` | The CV the Download CV button serves |
