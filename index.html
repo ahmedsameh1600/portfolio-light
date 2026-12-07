@@ -287,12 +287,155 @@ body .edu:hover .logo,body .xp:hover .logo,body .cert:hover .badge,body .tool:ho
 /* heading fix */
 html[data-theme="dark"] h1,html[data-theme="dark"] h2,html[data-theme="dark"] h3,html[data-theme="dark"] h4{color:#eef1f6 !important}
 </style>
+<style id="brand-mark">
+.brand .markimg{height:26px;width:auto;display:block}
+.brand .markimg.mk-d{display:none}
+[data-theme="dark"] .brand .markimg.mk-l{display:none}
+[data-theme="dark"] .brand .markimg.mk-d{display:block}
+</style>
+
+<style id="shine-fx">
+/* ===== reference-style shine / gloss / lift / glow ===== */
+:root{--sheen:rgba(120,140,175,.32);--accent-line:rgba(26,86,219,.38);--glow:rgba(26,86,219,.20);}
+[data-theme="dark"]{--sheen:rgba(255,255,255,.13);--accent-line:rgba(122,162,255,.50);--glow:rgba(96,165,250,.22);}
+
+.stat,.tool,.xp,.proj,.cert,.edu{position:relative;overflow:hidden;isolation:isolate;
+  transition:transform .5s cubic-bezier(.4,0,.2,1),box-shadow .5s cubic-bezier(.4,0,.2,1),border-color .4s ease;}
+
+/* the sweeping diagonal sheen */
+.stat::after,.tool::after,.xp::after,.proj::after,.cert::after,.edu::after{
+  content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:linear-gradient(105deg,transparent 34%,var(--sheen) 48%,transparent 62%);
+  transform:translateX(-130%);
+  animation:fx-sweep 6.5s cubic-bezier(.45,0,.25,1) infinite;
+}
+@keyframes fx-sweep{0%{transform:translateX(-130%)}16%{transform:translateX(130%)}100%{transform:translateX(130%)}}
+.stats .stat:nth-child(2)::after{animation-delay:.55s}
+.stats .stat:nth-child(3)::after{animation-delay:1.1s}
+.grid-tools .tool:nth-child(2n)::after{animation-delay:.5s}
+.grid-tools .tool:nth-child(3n)::after{animation-delay:1s}
+.cert-grid .cert:nth-child(2n)::after{animation-delay:.45s}
+.cert-grid .cert:nth-child(3n)::after{animation-delay:.9s}
+.proj-grid .proj:nth-child(2)::after{animation-delay:.7s}
+.edu-grid .edu:nth-child(2)::after{animation-delay:.7s}
+.timeline .xp:nth-child(2)::after{animation-delay:.6s}
+.timeline .xp:nth-child(3)::after{animation-delay:1.2s}
+.stat:hover::after,.tool:hover::after,.xp:hover::after,.proj:hover::after,.cert:hover::after,.edu:hover::after{animation-duration:1.15s}
+
+/* lift + soft outer glow */
+.stat:hover,.tool:hover,.cert:hover,.edu:hover{
+  transform:translateY(-8px) scale(1.012);border-color:var(--accent-line);
+  box-shadow:var(--shadow-lg),0 0 0 1px var(--glow),0 22px 48px -20px var(--glow);
+}
+.xp:hover{transform:translateY(-6px) scale(1.006);border-color:var(--accent-line);
+  box-shadow:var(--shadow-lg),0 0 0 1px var(--glow),0 22px 48px -22px var(--glow);}
+.proj:hover{transform:translateY(-10px) scale(1.015);border-color:var(--accent-line);
+  box-shadow:var(--shadow-lg),0 0 0 1px var(--glow),0 26px 56px -22px var(--glow);}
+.stat:active,.tool:active,.cert:active,.proj:active,.xp:active,.edu:active{transform:translateY(-2px) scale(1.004);}
+
+/* glossy badge / logo panel with a slight tilt */
+.tool .badge,.cert .badge,.edu .top .logo,.proj .top .glyph{
+  position:relative;overflow:hidden;
+  transition:transform .45s cubic-bezier(.4,0,.2,1),box-shadow .45s ease;
+}
+.tool .badge::after,.cert .badge::after,.edu .top .logo::after,.proj .top .glyph::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(155deg,rgba(255,255,255,.45),rgba(255,255,255,0) 58%);
+}
+[data-theme="dark"] .tool .badge::after,[data-theme="dark"] .cert .badge::after,[data-theme="dark"] .edu .top .logo::after,[data-theme="dark"] .proj .top .glyph::after{
+  background:linear-gradient(155deg,rgba(255,255,255,.20),rgba(255,255,255,0) 58%);
+}
+.tool:hover .badge,.cert:hover .badge,.edu:hover .top .logo,.proj:hover .top .glyph{
+  transform:scale(1.08) rotate(2deg);box-shadow:0 8px 20px rgba(12,19,34,.18);
+}
+[data-theme="dark"] .tool:hover .badge,[data-theme="dark"] .cert:hover .badge,[data-theme="dark"] .edu:hover .top .logo,[data-theme="dark"] .proj:hover .top .glyph{
+  box-shadow:0 8px 22px rgba(0,0,0,.55);
+}
+
+/* hero buttons carry the same sheen */
+.btn{position:relative;overflow:hidden;isolation:isolate;}
+.btn-solid{--btn-sheen:rgba(255,255,255,.45);}
+.btn-ghost{--btn-sheen:var(--sheen);}
+[data-theme="dark"] .btn-solid{--btn-sheen:rgba(12,19,34,.20);}
+.btn::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(105deg,transparent 34%,var(--btn-sheen) 50%,transparent 66%);
+  transform:translateX(-130%);animation:fx-sweep 5.5s cubic-bezier(.45,0,.25,1) infinite;}
+.btn-ghost::after{animation-delay:.9s}
+.btn>*{position:relative;z-index:2}
+.btn:hover::after,.btn.tap::after{animation-duration:1.1s}
+.btn:hover,.btn.tap{transform:translateY(-3px);border-color:var(--accent-line);
+  box-shadow:var(--shadow-lg),0 16px 34px -16px var(--glow);}
+
+/* entrance */
+.stat.reveal:not(.in),.xp.reveal:not(.in),.proj.reveal:not(.in),.cert.reveal:not(.in),.tool.reveal:not(.in),.edu.reveal:not(.in){
+  opacity:0;transform:translateY(24px) scale(.985);
+  transition:opacity .6s cubic-bezier(.4,0,.2,1),transform .7s cubic-bezier(.4,0,.2,1);
+}
+.stats .stat.reveal:nth-child(2){transition-delay:.08s}
+.stats .stat.reveal:nth-child(3){transition-delay:.16s}
+.grid-tools .tool.reveal:nth-child(2n){transition-delay:.06s}
+.cert-grid .cert.reveal:nth-child(2n){transition-delay:.06s}
+.proj-grid .proj.reveal:nth-child(2){transition-delay:.10s}
+.edu-grid .edu.reveal:nth-child(2){transition-delay:.10s}
+
+@media (prefers-reduced-motion: reduce){
+  .stat::after,.tool::after,.xp::after,.proj::after,.cert::after,.edu::after,.btn::after{display:none}
+  .stat,.tool,.xp,.proj,.cert,.edu,.btn{transition:none}
+}
+</style>
+
+<style id="shine-fx2">
+:root{--sheen:rgba(90,115,160,.42);}
+[data-theme="dark"]{--sheen:rgba(255,255,255,.22);}
+.stat::after,.tool::after,.xp::after,.proj::after,.cert::after,.edu::after{
+  background:linear-gradient(105deg,transparent 40%,var(--sheen) 50%,transparent 60%);
+}
+.stat,.tool,.xp,.proj,.cert,.edu{
+  box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.85);
+}
+[data-theme="dark"] .stat,[data-theme="dark"] .tool,[data-theme="dark"] .xp,[data-theme="dark"] .proj,[data-theme="dark"] .cert,[data-theme="dark"] .edu{
+  box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.07);
+}
+.nav-links a{font-weight:700;letter-spacing:-.005em;color:var(--ink);
+  background:linear-gradient(180deg,#0c1322 0%,#46567a 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  transition:filter .25s ease,transform .25s ease;}
+[data-theme="dark"] .nav-links a{background:linear-gradient(180deg,#ffffff 0%,#b3c4e2 100%)}
+.nav-links a:hover{transform:translateY(-1px);filter:drop-shadow(0 0 10px var(--glow));}
+[data-theme="dark"] .nav-links a:hover{background:linear-gradient(180deg,#ffffff 0%,#9dbcf5 100%)}
+.sheet a{font-weight:700;color:var(--ink);
+  background:linear-gradient(180deg,#0c1322 0%,#46567a 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+[data-theme="dark"] .sheet a{background:linear-gradient(180deg,#ffffff 0%,#b3c4e2 100%)}
+</style>
+
+<style id="shine-fx3">
+.nav-links a{font-weight:700;letter-spacing:-.005em;background-color:transparent;
+  background-image:linear-gradient(180deg,#0c1322 0%,#46567a 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  transition:filter .25s ease,transform .25s ease;}
+[data-theme="dark"] .nav-links a{background-image:linear-gradient(180deg,#ffffff 0%,#b3c4e2 100%)}
+.nav-links a:hover{transform:translateY(-1px);filter:drop-shadow(0 0 10px var(--glow));}
+[data-theme="dark"] .nav-links a:hover{background-image:linear-gradient(180deg,#ffffff 0%,#9dbcf5 100%)}
+.sheet a{font-weight:700;background-color:transparent;
+  background-image:linear-gradient(180deg,#0c1322 0%,#46567a 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+[data-theme="dark"] .sheet a{background-image:linear-gradient(180deg,#ffffff 0%,#b3c4e2 100%)}
+</style>
+
+<style id="shine-fx4">
+.nav-links a,[data-theme="dark"] .nav-links a,.sheet a,[data-theme="dark"] .sheet a{
+  -webkit-background-clip:text !important;background-clip:text !important;
+  -webkit-text-fill-color:transparent !important;background-color:transparent !important;
+  font-weight:700 !important;
+}
+</style>
 </head>
 <body>
 
 <div class="nav-outer">
   <nav class="nav">
-    <a class="brand" href="#top"><span class="mark">AS</span><span class="name">Ahmed Sameh Sobhy</span></a>
+    <a class="brand" href="#top"><img class="markimg mk-l" src="assets/as-mark-black.svg" alt="AS"><img class="markimg mk-d" src="assets/as-mark-white.svg" alt="AS"><span class="name">Ahmed Sameh Sobhy</span></a>
     <div class="nav-links">
       <a href="#about">About</a>
       <a href="#toolkit">Toolkit</a>
